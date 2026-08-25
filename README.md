@@ -75,4 +75,3 @@ streamlit run main.py
 - **Chunking Limit**: By default, DOM content is chunked into lengths of 6,000 characters to prevent exceeding LLM context windows.
 
 ---
-*Generated for your AI Web Scraper Project*
