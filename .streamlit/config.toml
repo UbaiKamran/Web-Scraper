@@ -1,0 +1,28 @@
+[server]
+address = "localhost"   # only this computer can open the app
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "light"
+primaryColor = "#0E5A6B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#E6F1F3"
+textColor = "#062A33"
+linkColor = "#0B6A80"
+borderColor = "#BCD5DA"
+font = "'Atkinson Hyperlegible Next':https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap, system-ui, sans-serif"
+headingFont = "Anybody:https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap, system-ui, sans-serif"
+baseRadius = "6px"
+buttonRadius = "6px"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#E6F1F3"
+
+[theme.sidebar]
+backgroundColor = "#E6F1F3"
+secondaryBackgroundColor = "#FFFFFF"

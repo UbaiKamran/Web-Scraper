@@ -1,0 +1,11 @@
+.git
+.env
+.streamlit/secrets.toml
+.vscode
+.pytest_cache
+**/__pycache__
+venv
+.venv
+data
+tests
+chromedriver.exe

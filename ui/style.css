@@ -1,0 +1,108 @@
+:root {
+  --petrol: #08414f;
+  --petrol-deep: #062a33;
+  --petrol-lit: #0e5a6b;
+  --mist: #e6f1f3;
+  --sun: #ffcb2e;
+  --flake: #ff9eb5;
+}
+
+[data-testid="stMainBlockContainer"] { max-width: 1180px; padding-top: 1.5rem; padding-bottom: 5rem; }
+[data-testid="stHeader"] { background: transparent; }
+
+/* The wall */
+.wall {
+  position: relative; overflow: hidden; min-height: 430px; border-radius: 10px;
+  background: var(--petrol); color: #fff; container-type: inline-size;
+}
+.paper {
+  position: absolute; inset: -6px -20px; font: 500 15px/1.75 ui-monospace, Consolas, monospace;
+  color: #2f7384; word-break: break-all; user-select: none;
+  mask-image: linear-gradient(100deg, transparent 36%, #000 62%);
+}
+.pitch { position: relative; width: 47%; padding: 52px 0 120px 44px; }
+.wall .pitch h1 {
+  margin: 0; padding: 0; color: #fff; font-family: Anybody, system-ui, sans-serif;
+  font-size: clamp(2rem, 4.5cqi, 3.2rem); font-weight: 800; font-stretch: 118%; line-height: 1.04;
+  letter-spacing: -0.02em; text-wrap: balance;
+}
+.pitch p { margin: 20px 0 0; max-width: 40ch; font-size: 1.1rem; line-height: 1.5; color: #d5e8ec; }
+
+.strip { position: absolute; left: 50%; right: 0; top: 62px; height: 236px; }
+.bare {
+  position: absolute; inset: 0 60px 0 0; padding: 20px 28px 20px 34px; background: var(--sun); color: var(--petrol-deep);
+  /* torn edges, where the paper came away */
+  clip-path: polygon(0 7%, 5% 2%, 12% 5%, 21% 0, 33% 4%, 46% 1%, 58% 5%, 71% 1%, 84% 4%, 100% 1%,
+    100% 98%, 88% 95%, 75% 100%, 61% 96%, 49% 99%, 36% 95%, 24% 100%, 11% 96%, 3% 99%, 1% 78%, 3% 60%, 0 42%, 2% 24%);
+}
+.bare table { width: 100%; border-collapse: collapse; font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+.bare :is(th, td) { padding: 6px 8px; border: 0; border-bottom: 1.5px solid #062a3338; text-align: left; color: inherit; white-space: nowrap; }
+.bare th { font-weight: 700; border-bottom-color: var(--petrol-deep); }
+.bare tr:last-child td { border-bottom: 0; }
+.blade { position: absolute; top: -16px; bottom: -16px; right: 28px; width: 40px; }
+.blade::before {
+  content: ""; position: absolute; inset: 0 26px 0 0; border-radius: 2px;
+  background: linear-gradient(90deg, #f4fafb, #a9c3ca);
+}
+.blade::after { content: ""; position: absolute; left: 14px; top: 16%; bottom: 16%; width: 26px; background: var(--flake); border-radius: 0 6px 6px 0; }
+.blade span { position: absolute; left: 36px; top: 40%; bottom: 40%; width: 60px; background: var(--flake); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bare { animation: reveal 1.5s cubic-bezier(.6, .05, .25, 1) .35s backwards; }
+  .blade { animation: sweep 1.5s cubic-bezier(.6, .05, .25, 1) .35s backwards; }
+  @keyframes reveal { from { mask: linear-gradient(#000 0 0) 0 0 / 0% 100% no-repeat; } to { mask: linear-gradient(#000 0 0) 0 0 / 100% 100% no-repeat; } }
+  @keyframes sweep { from { right: calc(100% - 20px); } }
+}
+
+.wall.slim { min-height: 0; }
+.slim .pitch { width: auto; padding: 22px 32px 62px; }
+.wall.slim .pitch h1 { font-size: 1.5rem; }
+
+@container (max-width: 760px) {
+  .pitch { width: auto; padding: 32px 22px 0; }
+  .strip { position: relative; left: 22px; top: 26px; height: 218px; margin-bottom: 110px; }
+  .bare { padding: 16px 14px 16px 18px; }
+  .bare table { font-size: .9rem; }
+  .bare :is(th, td) { padding: 5px; }
+  .bare :is(th, td):first-child { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+  .paper { mask-image: linear-gradient(transparent 35%, #000 75%); }
+  .slim .pitch { padding: 18px 22px 58px; }
+}
+
+/* The address bar sits across the bottom edge of the wall */
+.st-key-bar {
+  position: relative; z-index: 2; width: calc(100% - 56px); margin: -74px auto 0; padding: 16px;
+  background: #fff; border-radius: 8px; box-shadow: 0 14px 34px -12px #062a3373;
+}
+.st-key-bar [data-testid="stForm"] { padding: 0; border: 0; }
+.st-key-bar [data-testid="stTextInputRootElement"] { height: 52px; }
+.st-key-bar input { font-size: 1.12rem; }
+.st-key-bar [data-testid="stFormSubmitButton"] button {
+  height: 52px; border: 0; background: var(--sun); color: var(--petrol-deep); font-weight: 700;
+}
+.st-key-bar [data-testid="stFormSubmitButton"] button p { font-size: 1.08rem; font-weight: 700; }
+.st-key-bar [data-testid="stFormSubmitButton"] button:hover { background: #ffbd00; color: var(--petrol-deep); }
+.st-key-bar [data-testid="InputInstructions"] { display: none; }
+@media (max-width: 640px) {
+  .st-key-bar { width: calc(100% - 20px); }
+  [data-testid="stMainBlockContainer"] { padding-top: 3.75rem; }
+}
+
+/* Result heading */
+.found h2 { margin: 0; padding: 0; font-family: Anybody, system-ui, sans-serif; font-size: 1.75rem; font-weight: 750; line-height: 1.15; overflow-wrap: anywhere; }
+.found p { margin: 6px 0 0; color: #3d626c; overflow-wrap: anywhere; }
+
+/* What to take */
+.st-key-views button { min-height: 42px; }
+.st-key-views button[kind$="Active"] { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+.st-key-views button[kind$="Active"] p { color: #fff; font-weight: 700; }
+
+/* Saving is the point of the page, so CSV gets the loud colour */
+[class*="st-key-csv-"] button { background: var(--sun); border-color: var(--sun); color: var(--petrol-deep); }
+[class*="st-key-csv-"] button p { font-weight: 700; }
+[class*="st-key-csv-"] button:hover { background: #ffbd00; border-color: #ffbd00; color: var(--petrol-deep); }
+
+/* The built-in toolbar repeats our own controls, and its CSV skips the formula protection */
+[data-testid="stDataFrame"] [data-testid="stElementToolbar"] { display: none; }
+
+:is(button, a, summary):focus-visible { outline: 3px solid var(--flake); outline-offset: 2px; }

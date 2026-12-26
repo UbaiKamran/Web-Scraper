@@ -1,0 +1,24 @@
+# Image for hosting the app online (Vercel picks this file up by its name).
+# To try it yourself: docker build -f Dockerfile.vercel -t web-scraper . && docker run -p 8501:80 web-scraper
+FROM python:3.13-slim-bookworm
+
+# Chromium and its matching driver, for pages built with JavaScript
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends chromium chromium-driver \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+
+# Other people can reach this copy, so PUBLIC_MODE stays on. Only /tmp can be written to when hosted.
+ENV PUBLIC_MODE=true \
+    ALLOW_PRIVATE_HOSTS=false \
+    DATA_DIR=/tmp/data \
+    HOME=/tmp \
+    CHROME_NO_SANDBOX=true \
+    SE_CHROMEDRIVER=/usr/bin/chromedriver \
+    PYTHONUNBUFFERED=1
+
+CMD ["sh", "-c", "exec streamlit run main.py --server.address 0.0.0.0 --server.port ${PORT:-80} --server.headless true --server.fileWatcherType none"]
