@@ -1,5 +1,7 @@
 # Web Scraper 2.0
 
+**Try it live: https://web-scraper-two-theta.vercel.app**
+
 Paste a web address and get a clean table you can save as CSV, Excel, JSON or Markdown. Repeating
 items such as products, posts and listings are found automatically, with no AI and no setup.
 
